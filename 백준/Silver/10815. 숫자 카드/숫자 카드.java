@@ -1,47 +1,55 @@
+import java.io.*;
 import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Scanner;
+import java.util.StringTokenizer;
 
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        StringBuilder sb = new StringBuilder();
+/**
+ *
+ */
+class Main {
+    public static int stoi(String str) { return Integer.parseInt(str); }
+    public static long stol(String str) { return Long.parseLong(str); }
 
-//        int N = sc.nextInt();
-//        HashSet<Integer> target = new HashSet<Integer>();
-//        while (N-- > 0) target.add(sc.nextInt());
-//        int M = sc.nextInt();
-//        while (M-- > 0) sb.append(target.contains(sc.nextInt()) ? "1 " : "0 ");
-//        sb.setLength(sb.length()-1);
-//        sc.close();
-//        System.out.println(sb.toString());
+    public static StringBuilder sb;
+    public static StringTokenizer st;
 
-        int N = sc.nextInt();
-        int[] arr = new int[N];
-        for (int i = 0; i < N; i++) arr[i] = sc.nextInt();
-        Arrays.sort(arr);
-        int M = sc.nextInt();
-        while (M-- > 0) {
-            int target = sc.nextInt();
-            int s = 0;
-            int e = N - 1;
-            while (s <= e) {
-                int mid = (s + e) / 2;
-                int val = arr[mid];
-                if (val == target) {
-                    sb.append("1 ");
-                    break;
-                }
-
-                if (val > target) e = mid - 1;
-                else s = mid + 1;
-
-                if (s > e) {
-                    sb.append("0 ");
-                    break;
-                }
+    public static boolean solve(int[] arr, int target) {
+        int left = 0, right = arr.length - 1;
+        while (left <= right) {
+            int mid = (left + right) / 2;
+            if (arr[mid] == target) {
+                return true;
+            } else if (arr[mid] < target) {
+                left = mid + 1;
+            } else {
+                right = mid - 1;
             }
         }
-        System.out.println(sb.toString());
+        return false;
+    }
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
+
+        sb = new StringBuilder();
+        int N = stoi(br.readLine());
+        int[] cards = new int[N];
+        st = new StringTokenizer(br.readLine());
+        for (int i = 0; i < N; i++) {
+            cards[i] = stoi(st.nextToken());
+        }
+        Arrays.sort(cards);
+
+        int M = stoi(br.readLine());
+        st = new StringTokenizer(br.readLine());
+        while (st.hasMoreTokens()) {
+            sb.append(solve(cards, stoi(st.nextToken())) ? 1 : 0).append(" ");
+        }
+
+        bw.write(sb.toString());
+
+        bw.flush();
+        bw.close();
+        br.close();
     }
 }
