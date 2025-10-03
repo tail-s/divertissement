@@ -1,54 +1,37 @@
-import java.util.Scanner;
+import java.io.*;
 
-public class Main {
+/**
+ *  자연수 N의 최댓값은 곧 1부터 mid까지의 합이 됨.
+ *  mid를 이분탐색으로 특정하는 풀이로 접근.
+ */
+class Main {
+    public static int stoi(String str) { return Integer.parseInt(str); }
+    public static long stol(String str) { return Long.parseLong(str); }
 
-    static long S, ans;
-    static long _sum(long N) { return (1 + N) * N / 2; }
+    public static StringBuilder sb = new StringBuilder();
 
-    static void binarySearch(long s, long e) {
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
+        long S = stol(br.readLine());
+        long ans = 0;
 
-        if (s > e) return;
-        long mid = (s + e) / 2;
-        long sum = _sum(mid);
-
-        if (sum > S) binarySearch(s, mid - 1);
-        else if (sum < S) {
-            ans = Math.max(ans, mid);
-            binarySearch(mid + 1, e);
+        long left = 0;
+        long right = 4294967295L;
+        while (left <= right) {
+            long mid = (left + right) / 2;
+            if (mid * (mid + 1) / 2 > S) {
+                right = mid - 1;
+            } else {
+                left = mid + 1;
+                ans = mid;
+            }
         }
-        else ans = mid;
+        sb.append(ans);
+        bw.write(sb.toString());
 
-
-//        while (s <= e) {
-//            long mid = (s + e) / 2;
-//            long sum = _sum(mid);
-//
-//            if (sum <= S) {
-//                ans = mid;
-//                s = mid + 1;
-//            } else e = mid - 1;
-//        }
-
-
-    }
-
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        S = sc.nextLong();
-        sc.close();
-        ans = 0L;
-
-//        for (int i = 1; sum <= S; i++) {
-//            sum += i;
-//            ans++;
-//        }
-//        ans--;
-//        System.out.println(ans);
-
-        binarySearch(1, S);
-        System.out.println(ans);
-
-
-
+        bw.flush();
+        bw.close();
+        br.close();
     }
 }
