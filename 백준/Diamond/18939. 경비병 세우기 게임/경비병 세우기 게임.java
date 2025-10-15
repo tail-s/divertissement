@@ -20,8 +20,8 @@ class Main {
             int N = stoi(st.nextToken());
             int M = stoi(st.nextToken());
             int K = stoi(st.nextToken());
-            
-            if (Math.max(N, M) < K * 2) {
+
+            if (M < K * 2) {
                 sb.append("Yuto").append("\n");
             } else {
                 if ((N * M) % 2 == 0) sb.append("Platina").append("\n");
